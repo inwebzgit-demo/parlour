@@ -1,7 +1,12 @@
 export default function BrandLogo({ variant = 'default' }) {
   const isLight = variant === 'light';
+  const isFooter = variant === 'footer';
   const pink = isLight ? '#FFFFFF' : '#D81B60';
-  const subText = isLight ? 'rgba(255,255,255,0.88)' : '#5C4F55';
+  const subText = isLight
+    ? 'rgba(255,255,255,0.88)'
+    : isFooter
+      ? 'rgba(255,255,255,0.75)'
+      : '#5C4F55';
 
   return (
     <span className="inline-flex items-center gap-2 sm:gap-3 shrink-0 select-none">

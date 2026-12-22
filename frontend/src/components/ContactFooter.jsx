@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { CheckCircle2, Instagram, MapPin, Navigation, Phone, X } from 'lucide-react';
 import { BOOKING_SERVICES, WHATSAPP_NUMBER } from '../data/parlourData';
 import Button from './Button';
+import BrandLogo from './BrandLogo';
 
 export default function ContactFooter({
   prefillService,
@@ -342,34 +343,122 @@ export default function ContactFooter({
         </div>
       )}
 
-      {/* Primary Rose-Magenta Bottom Copyright Bar */}
-      <footer className="bg-[#D81B60] text-white py-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-3 text-xs sm:text-[13px] text-center md:text-left">
-          <p className="text-white/95 leading-relaxed">
-            © {new Date().getFullYear()} Udhayam Beauty Parlour. Led by Suganya.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:gap-5">
-            <a href="#services" className="text-white/90 hover:text-white hover:underline transition-colors">
-              Services
-            </a>
-            <a href="#gallery" className="text-white/90 hover:text-white hover:underline transition-colors">
-              Gallery
-            </a>
-            <a href="#academy" className="text-white/90 hover:text-white hover:underline transition-colors">
-              Academy
-            </a>
-            <a
-              href="https://instagram.com/suganyavadivel196"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/90 hover:text-white hover:underline transition-colors"
-            >
-              Instagram
-            </a>
-            <a href="tel:+919578184064" className="font-semibold text-white hover:underline transition-colors">
-              95781 84064
-            </a>
+      {/* Deep Charcoal 4-Column Editorial Footer */}
+      <footer className="bg-[#1A181A] border-t border-[#2E2A2D] text-white/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-14">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+            {/* Col 1: Brand Logo (no white box) & Tagline */}
+            <div className="lg:col-span-4 space-y-4">
+              <a
+                href="#top"
+                className="group inline-flex items-center"
+                aria-label="Udhayam Beauty Parlour"
+              >
+                <BrandLogo variant="footer" />
+              </a>
+              <p className="text-[13.5px] text-white/70 leading-relaxed max-w-xs">
+                Enhancing your natural beauty with professional makeup &amp; beauty care by Suganya.
+              </p>
+            </div>
+
+            {/* Col 2: Quick Links */}
+            <div className="lg:col-span-2 space-y-3">
+              <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-white">
+                Quick Links
+              </h4>
+              <ul className="space-y-2 text-[13.5px]">
+                {[
+                  { label: 'Home', href: '#top' },
+                  { label: 'About', href: '#about' },
+                  { label: 'Services', href: '#services' },
+                  { label: 'Offers', href: '#offers' },
+                  { label: 'Gallery', href: '#gallery' },
+                  { label: 'Academy', href: '#academy' },
+                  { label: 'Contact', href: '#contact' },
+                ].map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="text-white/75 hover:text-[#FF8BB4] transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Col 3: Our Services */}
+            <div className="lg:col-span-3 space-y-3">
+              <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-white">
+                Our Services
+              </h4>
+              <ul className="space-y-2 text-[13.5px]">
+                {[
+                  'Bridal Makeup',
+                  'Reception Makeup',
+                  'Party Makeup',
+                  'HD Makeup',
+                  'Mehndi & Henna',
+                  'Saree Draping',
+                ].map((svc) => (
+                  <li key={svc}>
+                    <a
+                      href="#services"
+                      className="text-white/75 hover:text-[#FF8BB4] transition-colors"
+                    >
+                      {svc}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Col 4: Get in Touch */}
+            <div className="lg:col-span-3 space-y-3">
+              <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-white">
+                Get in Touch
+              </h4>
+              <ul className="space-y-3 text-[13.5px]">
+                <li className="flex items-start gap-2.5">
+                  <MapPin size={16} className="text-[#FF8BB4] shrink-0 mt-0.5" />
+                  <span className="text-white/65 italic">
+                    Add confirmed business address.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Phone size={16} className="text-[#FF8BB4] shrink-0 mt-0.5" />
+                  <span>
+                    <a href="tel:+919578184064" className="text-white/85 hover:text-[#FF8BB4] transition-colors">
+                      +91 95781 84064
+                    </a>
+                    {' / '}
+                    <a href="tel:+917449191422" className="text-white/85 hover:text-[#FF8BB4] transition-colors">
+                      74491 91422
+                    </a>
+                  </span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Instagram size={16} className="text-[#FF8BB4] shrink-0" />
+                  <a
+                    href="https://instagram.com/suganyavadivel196"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/85 hover:text-[#FF8BB4] transition-colors"
+                  >
+                    @suganyavadivel196
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
+        </div>
+
+        {/* Primary Rose-Magenta Bottom Copyright Strip */}
+        <div className="bg-[#D81B60] text-white py-3.5 text-center text-xs sm:text-[13px]">
+          <p className="px-4 font-medium">
+            © {new Date().getFullYear()} Udhayam Beauty Parlour. Led by Suganya. All Rights Reserved.
+          </p>
         </div>
       </footer>
     </>
