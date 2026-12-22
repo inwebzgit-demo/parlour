@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-magenta: #D81B60;
+  --color-magenta-bright: #E91E63;
+  --color-magenta-hover: #C2185B;
+  --color-berry: #9C144C;
+  --color-purple: #6A1B9A;
+  --color-blush: #FFF8FA;
+  --color-blush-pill: #FCE4EC;
+  --color-rose-border: #F3E5EA;
+  --color-espresso: #1F1218;
+  --color-body: #5C4F55;
+  --color-muted: #7C6D73;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #FFFFFF;
+    color: #5C4F55;
+  }
+
+  h1, h2, h3, .font-display, .font-serif {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+}
+
+/* Signature Flanked Horizontal-Line Centered Headings */
+.heading-flanked {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+}
+
+.heading-flanked::before,
+.heading-flanked::after {
+  content: "";
+  height: 1px;
+  flex: 1 1 48px;
+  max-width: 96px;
+  background: linear-gradient(90deg, transparent, rgba(216, 27, 96, 0.45));
+}
+
+.heading-flanked::after {
+  background: linear-gradient(90deg, rgba(216, 27, 96, 0.45), transparent);
+}
+
+@media (max-width: 768px) {
+  .heading-flanked::before,
+  .heading-flanked::after {
+    max-width: 32px;
+  }
+}
+
+/* Signature Gradients matching the reference screenshot */
+.bg-berry-grad {
+  background: linear-gradient(135deg, #E91E63 0%, #9C144C 100%);
+}
+
+.bg-booking-grad {
+  background: linear-gradient(135deg, #E91E63 0%, #D81B60 52%, #9C144C 100%);
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(27, 13, 19, 0.88) 0%,
+      rgba(36, 17, 25, 0.72) 40%,
+      rgba(36, 17, 25, 0.20) 72%,
+      rgba(27, 13, 19, 0.08) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(27, 13, 19, 0.22) 0%,
+      transparent 28%,
+      rgba(27, 13, 19, 0.30) 100%
+    );
+}
+
+@media (max-width: 768px) {
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(27, 13, 19, 0.76) 0%,
+      rgba(27, 13, 19, 0.66) 58%,
+      rgba(27, 13, 19, 0.84) 100%
+    );
+  }
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.01); }
+  to { transform: scale(1.05); }
+}
+
+.animate-hero-zoom {
+  animation: heroZoom 18s ease-in-out infinite alternate;
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-fade {
+  animation: modalFade 0.22s ease-out forwards;
+}
+
+.animate-modal-scale {
+  animation: modalScale 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal,
+[data-aos] {
+  opacity: 0;
+  transition:
+    opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal,
+[data-aos="fade-up"] {
+  transform: translateY(24px);
+}
+
+[data-aos="fade-down"] {
+  transform: translateY(-20px);
+}
+
+[data-aos="fade-right"] {
+  transform: translateX(-48px);
+}
+
+[data-aos="fade-left"] {
+  transform: translateX(48px);
+}
+
+[data-aos="zoom-in"] {
+  transform: scale(0.94);
+}
+
+[data-aos-delay="100"] { transition-delay: 80ms; }
+[data-aos-delay="150"] { transition-delay: 130ms; }
+[data-aos-delay="200"] { transition-delay: 180ms; }
+[data-aos-delay="250"] { transition-delay: 230ms; }
+[data-aos-delay="300"] { transition-delay: 280ms; }
+
+.reveal.in-view,
+[data-aos].in-view {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
