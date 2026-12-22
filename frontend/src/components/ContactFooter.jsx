@@ -342,31 +342,31 @@ export default function ContactFooter({
         </div>
       )}
 
-      {/* Solid Magenta Bottom Copyright Bar */}
+      {/* Primary Rose-Magenta Bottom Copyright Bar */}
       <footer className="bg-[#D81B60] text-white py-5">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-3 text-xs sm:text-[13px] text-center md:text-left">
-          <p className="leading-relaxed">
+          <p className="text-white/95 leading-relaxed">
             © {new Date().getFullYear()} Udhayam Beauty Parlour. Led by Suganya.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:gap-5">
-            <a href="#services" className="text-white/90 hover:text-white hover:underline">
+            <a href="#services" className="text-white/90 hover:text-white hover:underline transition-colors">
               Services
             </a>
-            <a href="#gallery" className="text-white/90 hover:text-white hover:underline">
+            <a href="#gallery" className="text-white/90 hover:text-white hover:underline transition-colors">
               Gallery
             </a>
-            <a href="#academy" className="text-white/90 hover:text-white hover:underline">
+            <a href="#academy" className="text-white/90 hover:text-white hover:underline transition-colors">
               Academy
             </a>
             <a
               href="https://instagram.com/suganyavadivel196"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/90 hover:text-white hover:underline"
+              className="text-white/90 hover:text-white hover:underline transition-colors"
             >
               Instagram
             </a>
-            <a href="tel:+919578184064" className="font-semibold hover:underline">
+            <a href="tel:+919578184064" className="font-semibold text-white hover:underline transition-colors">
               95781 84064
             </a>
           </div>

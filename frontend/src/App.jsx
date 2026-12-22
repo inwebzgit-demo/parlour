@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowUp } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -14,6 +15,7 @@ import { NAV_LINKS } from './data/parlourData';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('');
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const [prefillService, setPrefillService] = useState('');
   const [prefillMessage, setPrefillMessage] = useState(undefined);
   const [toastMsg, setToastMsg] = useState('');
@@ -105,6 +107,7 @@ export default function App() {
   useEffect(() => {
     const sectionIds = NAV_LINKS.map((l) => l.href.slice(1));
     const onScroll = () => {
+      setShowScrollTop(window.scrollY > 360);
       const pos = window.scrollY + 120;
       let current = 'top';
       sectionIds.forEach((id) => {
@@ -139,6 +142,20 @@ export default function App() {
           onToast={showToast}
         />
       </main>
+
+      {/* Scroll to Top Button */}
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Scroll to top"
+        className={`fixed bottom-6 right-5 z-40 w-11 h-11 rounded-full bg-[#D81B60] hover:bg-[#C2185B] text-white border-2 border-white shadow-[0_10px_28px_rgba(216,27,96,0.32)] flex items-center justify-center transition-all duration-300 cursor-pointer hover:-translate-y-0.5 ${
+          showScrollTop
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 translate-y-4 pointer-events-none'
+        }`}
+      >
+        <ArrowUp size={18} />
+      </button>
 
       {/* Toast Notification */}
       <div
